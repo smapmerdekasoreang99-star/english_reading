@@ -56,7 +56,7 @@ For these reasons, scientists argue that corridors work best as part of a broade
     { k: 'inferensi', t: 'Why might tigers in Sumatra wander into villages?', p: ['Their habitat is too fragmented.', 'They prefer human food.', 'Villages are colder than the forest during the long dry season every year.', 'They are attracted to roads.', 'They have been trained.'], j: 0,
       b: 'Petak hutan terlalu kecil dan terpisah.' },
     { k: 'inferensi', t: 'What does the Banff example suggest?', p: ['Well-designed crossings can work.', 'All corridors fail.', 'Canada has more tigers than Indonesia has in all of its national parks.', 'Highways help animals.', 'Bears avoid tunnels.'], j: 0,
-      b: 'Penyeberangan dipakai ratusan ribu kali dan tabrakan turun.' },
+      b: 'Penyeberangan dipakai lebih dari seratus ribu kali dan tabrakan turun.' },
     { k: 'inferensi', t: 'Why might a poorly designed corridor guide animals toward roads?', p: ['It may lead them to unsafe places.', 'Animals enjoy traffic.', 'It is always built on top of a highway without any fences or plants.', 'Roads have more food.', 'Animals cannot see.'], j: 0,
       b: 'Rancangan yang buruk dapat mengarahkan hewan ke tempat berbahaya.' },
     { k: 'tujuan', t: 'Why does the author compare forest patches to islands?', p: ['To show how cut off they become', 'To describe the beaches of Sumatra and other islands in western Indonesia', 'To suggest moving animals to islands', 'To explain sea levels', 'To praise islands'], j: 0,
