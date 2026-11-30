@@ -46,6 +46,17 @@ for (const f of berkas) {
   if (kEn.length !== kId.length) e(`kalimat teks ${kEn.length} ≠ kalimat arti ${kId.length}`);
   const par = d.teks.split(/\n\s*\n/);
   if (d.tahap >= 4 && (par.length < 4 || par.length > 7)) e(`paragraf ${par.length}, harus 4–7`);
+  if (d.tahap === 3 && (par.length < 3 || par.length > 4)) e(`paragraf ${par.length}, harus 3–4 (jembatan Tahap 3)`);
+  // Tahap 3: sub level 6 juga memakai struktur teks (BAGIAN) seperti bacaan Tahap 3 lama.
+  if (d.tahap === 3) {
+    const g = d.bagian;
+    if (!g || !g.jenis || !Array.isArray(g.bagian) || g.bagian.length < 2) e('bagian (struktur teks) wajib untuk Tahap 3, minimal 2 bagian');
+    else {
+      const urutK = g.bagian.flatMap(x => x[2] || []);
+      g.bagian.forEach(([nm, ket, ks]) => { if (!window.BAGIAN_SEMUA.includes(nm)) e(`bagian "${nm}" tidak ada di BAGIAN_SEMUA`); if (!ket || !Array.isArray(ks) || !ks.length) e(`bagian "${nm}" tidak lengkap`); });
+      if (urutK.join() !== kEn.map((_, i) => i).join()) e(`indeks kalimat bagian harus 0–${kEn.length - 1} berurutan tanpa celah`);
+    }
+  } else if (d.bagian) e('bagian hanya untuk Tahap 3');
   if (!Array.isArray(d.ide) || d.ide.length !== par.length) e(`ide pokok ${d.ide && d.ide.length} ≠ paragraf ${par.length}`);
   if (!d.kata || d.kata.length < 10) e('kata penting kurang dari 10');
   (d.kata || []).forEach(([w, a]) => { if (!reKata(w).test(d.teks)) e(`kata "${w}" tidak ada di teks`); if (!a) e(`arti "${w}" kosong`); });
@@ -105,7 +116,7 @@ if (hanyaCek) process.exit(0);
 const urut = [...semua].sort((a, b) => a.tahap - b.tahap || berkas.indexOf(a._f) - berkas.indexOf(b._f));
 const isi = urut.map(d => JSON.stringify({
   b: { id: d.id, tahap: d.tahap, judul: d.judul, teks: d.teks, arti: d.arti },
-  soal: d.soal, kata: d.kata, bs: d.bs, ide: d.ide, rujukan: d.rujukan, sinonim: d.sinonim
+  soal: d.soal, kata: d.kata, bs: d.bs, ide: d.ide, rujukan: d.rujukan, sinonim: d.sinonim, ...(d.bagian ? { bagian: d.bagian } : {})
 }));
 const out = `/* Bank bacaan tambahan Level TKA/UTBK (dan jembatan Tahap 3). DIBUAT OTOMATIS oleh alat/susun_bank.js
    dari alat/naskah/*.js — jangan disunting langsung. Dimuat sesudah bacaan.js dan soal.js.
@@ -114,7 +125,7 @@ const out = `/* Bank bacaan tambahan Level TKA/UTBK (dan jembatan Tahap 3). DIBU
   var D = [
 ${isi.map(s => '    ' + s).join(',\n')}
   ];
-  ['SOAL', 'KATA_BACAAN', 'SOAL_BS', 'IDE_POKOK', 'RUJUKAN', 'SINONIM'].forEach(function (k) { window[k] = window[k] || {}; });
+  ['SOAL', 'KATA_BACAAN', 'SOAL_BS', 'IDE_POKOK', 'RUJUKAN', 'SINONIM', 'BAGIAN'].forEach(function (k) { window[k] = window[k] || {}; });
   D.forEach(function (d) {
     var id = d.b.id;
     if (window.BACAAN.some(function (x) { return x.id === id; })) return;
@@ -127,6 +138,7 @@ ${isi.map(s => '    ' + s).join(',\n')}
     window.IDE_POKOK[id] = d.ide;
     window.RUJUKAN[id] = d.rujukan;
     window.SINONIM[id] = d.sinonim;
+    if (d.bagian) window.BAGIAN[id] = d.bagian;
   });
 })();
 `;
