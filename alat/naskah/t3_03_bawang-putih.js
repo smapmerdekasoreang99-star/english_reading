@@ -1,0 +1,85 @@
+module.exports = {
+  id: 'bawang-putih', tahap: 3, judul: 'Bawang Merah and Bawang Putih',
+  teks: `Once upon a time, a kind girl named Bawang Putih lived with her stepmother and her stepsister, Bawang Merah. After her father died, they treated her badly. Every day, she had to cook, clean the house, and wash clothes in the river, while Bawang Merah only played.
+
+One morning, while Bawang Putih was washing, her stepmother's favourite shirt floated away. She followed the river and met an old woman, who had found the shirt. The old woman asked her to help with the housework first. Bawang Putih worked hard and politely, so the woman returned the shirt and gave her a small pumpkin as a gift.
+
+At home, Bawang Putih opened the pumpkin and found gold and jewels inside. Bawang Merah was jealous, so she went to the old woman too. However, she was lazy and rude, and she chose the biggest pumpkin. When she opened it, snakes and scorpions came out.
+
+Bawang Merah and her mother regretted their behaviour and asked Bawang Putih to forgive them. The story teaches us that kindness is rewarded, while greed brings trouble.`,
+  arti: 'Pada zaman dahulu, seorang gadis baik hati bernama Bawang Putih tinggal bersama ibu tiri dan saudara tirinya, Bawang Merah. Setelah ayahnya meninggal, mereka memperlakukannya dengan buruk. Setiap hari, ia harus memasak, membersihkan rumah, dan mencuci pakaian di sungai, sementara Bawang Merah hanya bermain. Suatu pagi, ketika Bawang Putih sedang mencuci, baju kesayangan ibu tirinya hanyut terbawa arus. Ia menyusuri sungai dan bertemu seorang nenek tua yang telah menemukan baju itu. Nenek itu memintanya membantu pekerjaan rumah terlebih dahulu. Bawang Putih bekerja dengan rajin dan sopan, sehingga nenek itu mengembalikan baju tersebut dan memberinya sebuah labu kecil sebagai hadiah. Di rumah, Bawang Putih membuka labu itu dan menemukan emas dan permata di dalamnya. Bawang Merah iri, sehingga ia juga pergi menemui nenek tua itu. Namun, ia malas dan kasar, dan ia memilih labu yang paling besar. Ketika ia membukanya, ular dan kalajengking keluar dari dalamnya. Bawang Merah dan ibunya menyesali perbuatan mereka dan meminta Bawang Putih memaafkan mereka. Cerita ini mengajarkan bahwa kebaikan akan dibalas, sedangkan keserakahan membawa celaka.',
+  kata: [['stepmother', 'ibu tiri'], ['stepsister', 'saudara tiri'], ['treated', 'memperlakukan'], ['floated', 'hanyut'], ['politely', 'dengan sopan'],
+    ['pumpkin', 'labu'], ['jewels', 'permata'], ['jealous', 'iri'], ['rude', 'kasar'], ['greed', 'keserakahan']],
+  ide: [
+    'Bawang Putih was treated badly by her stepmother and stepsister.',
+    'Bawang Putih helped an old woman and received a small pumpkin.',
+    'Bawang Putih found gold, but greedy Bawang Merah found snakes.',
+    'The stepmother and stepsister regretted their behaviour, and the story teaches a moral.'],
+  bagian: { jenis: 'narrative text', bagian: [
+    ['orientation', 'memperkenalkan tokoh dan keadaan Bawang Putih', [0, 1, 2]],
+    ['complication', 'masalah muncul: baju ibu tiri hanyut', [3, 4, 5]],
+    ['resolution', 'Bawang Putih mendapat hadiah, Bawang Merah mendapat celaka, lalu mereka menyesal', [6, 7, 8, 9, 10, 11]],
+    ['coda', 'pesan moral cerita', [12]]] },
+  bs: [
+    ['Bawang Putih lived with her stepmother and stepsister.', true, 'Paragraf 1.'],
+    ['Bawang Merah did most of the housework.', false, 'Bawang Merah hanya bermain.'],
+    ['The stepmother\'s shirt floated away in the river.', true, 'Paragraf 2.'],
+    ['The old woman gave Bawang Putih a big pumpkin.', false, 'Labu kecil.'],
+    ['Bawang Merah was rude to the old woman.', true, 'Paragraf 3.'],
+    ['Bawang Merah found gold in her pumpkin.', false, 'Ular dan kalajengking.']],
+  rujukan: [
+    ['they', 'they treated her badly', 'the stepmother and Bawang Merah', ['the neighbours', 'the old woman\'s family', 'Bawang Putih\'s friends']],
+    ['who', 'an old woman, who had found the shirt', 'the old woman', ['Bawang Merah', 'the stepmother', 'Bawang Putih']],
+    ['her', 'gave her a small pumpkin', 'Bawang Putih', ['Bawang Merah', 'the stepmother', 'the old woman']],
+    ['she', 'she chose the biggest pumpkin', 'Bawang Merah', ['Bawang Putih', 'the old woman', 'the stepmother']],
+    ['it', 'When she opened it', 'the biggest pumpkin', ['the shirt', 'the house', 'the small pumpkin']]],
+  sinonim: [
+    ['kind', 'good-hearted', ['cruel', 'lazy', 'rude']], ['badly', 'cruelly', ['kindly', 'gently', 'fairly']],
+    ['favourite', 'best-loved', ['hated', 'oldest', 'cheapest']], ['hard', 'diligently', ['lazily', 'slowly', 'carelessly']],
+    ['gift', 'present', ['punishment', 'debt', 'problem']], ['lazy', 'idle', ['hard-working', 'honest', 'brave']],
+    ['biggest', 'largest', ['smallest', 'lightest', 'cheapest']], ['trouble', 'problems', ['luck', 'joy', 'wealth']]],
+  soal: [
+    { k: 'ide', t: 'What is the story mainly about?', p: ['A kind girl who is rewarded', 'A girl who becomes the queen of a kingdom by the river', 'How to grow pumpkins', 'A family trip to the river'], j: 0,
+      b: 'Gadis baik hati yang mendapat balasan atas kebaikannya.' },
+    { k: 'ide', t: 'Paragraph 3 mainly tells us about …', p: ['what happened with the two pumpkins', 'how Bawang Putih lost the shirt', 'the life of the family before the father died in the village', 'the old woman\'s house'], j: 0,
+      b: 'Labu kecil berisi emas, labu besar berisi ular.' },
+    { k: 'organisasi', t: 'How is the story organized?', p: ['Orientation, complication, resolution, coda', 'Goal, materials, steps', 'Identification and a description of a place in the countryside', 'Thesis, arguments, reiteration'], j: 0,
+      b: 'Narrative text.' },
+    { k: 'rinci', t: 'What did Bawang Putih have to do every day?', p: ['Cook, clean, and wash clothes', 'Play with Bawang Merah', 'Sell vegetables at the market in town with her stepmother', 'Go to school'], j: 0,
+      b: '"… she had to cook, clean the house, and wash clothes …"' },
+    { k: 'rinci', t: 'What did the old woman give Bawang Putih?', p: ['A small pumpkin', 'A big pumpkin', 'A bag of gold coins and a new shirt for her stepmother', 'A snake'], j: 0,
+      b: '"… gave her a small pumpkin as a gift."' },
+    { k: 'rinci', t: 'What came out of Bawang Merah\'s pumpkin?', p: ['Snakes and scorpions', 'Gold and jewels', 'Fresh vegetables and fruit from the old woman\'s garden', 'Nothing at all'], j: 0,
+      b: '"… snakes and scorpions came out."' },
+    { k: 'kata', t: 'The word "jealous" in paragraph 3 is closest in meaning to …', p: ['unhappy about another person\'s luck', 'very kind', 'tired after working hard all day in the house', 'afraid'], j: 0,
+      b: 'jealous = iri.' },
+    { k: 'rujukan', t: '"When she opened it, snakes and scorpions came out." (paragraph 3) The word "it" refers to …', p: ['the biggest pumpkin', 'the small pumpkin', 'the shirt that floated away down the river', 'the house'], j: 0,
+      b: 'Bawang Merah membuka labu terbesar yang dipilihnya.' },
+    { k: 'inferensi', t: 'Why did the old woman give Bawang Putih a gift?', p: ['She was hard-working and polite.', 'She was rich.', 'She asked for the biggest pumpkin in the old woman\'s house.', 'She was the woman\'s daughter.'], j: 0,
+      b: '"Bawang Putih worked hard and politely, so …"' },
+    { k: 'inferensi', t: 'Why did Bawang Merah choose the biggest pumpkin?', p: ['She was greedy.', 'She was kind.', 'The old woman told her that it was the best one for her mother.', 'It was the only one.'], j: 0,
+      b: 'Ia ingin mendapat emas lebih banyak.' },
+    { k: 'inferensi', t: 'What can be inferred about the old woman?', p: ['She tested the girls\' character.', 'She was Bawang Putih\'s mother.', 'She wanted to sell pumpkins to both of the girls at the market.', 'She was afraid of snakes.'], j: 0,
+      b: 'Hadiahnya sesuai dengan sikap tiap gadis.' },
+    { k: 'tujuan', t: 'Why does the storyteller say that Bawang Merah only played?', p: ['To show the unfair treatment', 'To explain the games that children played in villages long ago', 'To praise Bawang Merah', 'To describe the river'], j: 0,
+      b: 'Bawang Putih bekerja, Bawang Merah bermain: tidak adil.' },
+    { k: 'tujuan', t: 'What is the purpose of the last sentence?', p: ['To state the moral', 'To describe the old woman\'s house and garden near the river', 'To introduce Bawang Merah', 'To explain the gift'], j: 0,
+      b: 'Coda: pesan moral.' },
+    { k: 'tujuan', t: 'What is the purpose of the text?', p: ['To entertain and teach a lesson', 'To report a news event that happened in a village last week', 'To describe a river', 'To give instructions'], j: 0,
+      b: 'Narrative menghibur dan memberi pesan.' },
+    { k: 'sikap', t: 'Which word best describes Bawang Putih?', p: ['Kind', 'Lazy', 'Rude', 'Greedy'], j: 0,
+      b: '"… a kind girl …", bekerja dengan rajin dan sopan.' },
+    { k: 'sikap', t: 'How did Bawang Merah feel when she saw the gold?', p: ['Jealous', 'Proud', 'Grateful', 'Relaxed'], j: 0,
+      b: '"Bawang Merah was jealous …"' },
+    { k: 'evaluasi', t: 'Which lesson does the story teach?', p: ['Kindness is rewarded.', 'Big pumpkins are always the best.', 'Children should never wash clothes in a river near a forest.', 'Stepmothers are always kind.'], j: 0,
+      b: '"… kindness is rewarded, while greed brings trouble."' },
+    { k: 'evaluasi', t: 'Was Bawang Merah\'s punishment fair according to the story?', p: ['Yes, she was rude and greedy.', 'No, she worked harder than her sister.', 'Yes, because she lost her mother\'s favourite shirt in the river.', 'No, she was polite.'], j: 0,
+      b: 'Ia malas, kasar, dan serakah.' },
+    { k: 'evaluasi', t: 'Which title best fits the story?', p: ['Two Sisters and Two Pumpkins', 'How to Wash Clothes in a River Quickly and Safely', 'The Golden Snake', 'A Trip to the Market'], j: 0,
+      b: 'Judul yang mencakup inti cerita.' },
+    { k: 'rinci', t: 'What did Bawang Putih find inside her pumpkin?', p: ['Gold', 'Jewels', 'Snakes', 'Scorpions'], j: [0, 1],
+      b: '"… found gold and jewels inside."' },
+    { k: 'rinci', t: 'Tentukan benar atau salah berdasarkan cerita.', bs: [['Bawang Putih\'s father died.', true], ['Bawang Merah helped with the housework every day.', false], ['The old woman had found the shirt.', true], ['Bawang Merah chose a small pumpkin.', false]],
+      b: 'Bawang Merah hanya bermain; ia memilih labu terbesar.' }
+  ]
+};

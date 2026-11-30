@@ -1,0 +1,85 @@
+module.exports = {
+  id: 'fried-rice', tahap: 3, judul: 'How to Make Fried Rice',
+  teks: `Fried rice, or nasi goreng, is one of the most popular dishes in Indonesia. It is easy to make at home, and you can use leftover rice from the day before. Here is how to make a simple plate of fried rice for two people.
+
+You will need two plates of cooked rice, two eggs, three shallots, two cloves of garlic, one chilli, two tablespoons of sweet soy sauce, a little salt, and two tablespoons of cooking oil. You also need a frying pan and a spatula.
+
+First, slice the shallots, garlic, and chilli into small pieces. Then, heat the oil in the frying pan and fry them until they smell good. Next, add the eggs and stir them quickly until they are cooked. After that, put in the rice, the sweet soy sauce, and the salt, and mix everything well for about three minutes. Finally, taste the fried rice and serve it while it is hot.
+
+You can add fried chicken, cucumber, or crackers on the side. Enjoy your homemade fried rice!`,
+  arti: 'Nasi goreng adalah salah satu hidangan paling populer di Indonesia. Nasi goreng mudah dibuat di rumah, dan kamu dapat menggunakan nasi sisa kemarin. Berikut cara membuat nasi goreng sederhana untuk dua orang. Kamu memerlukan dua piring nasi, dua butir telur, tiga siung bawang merah, dua siung bawang putih, satu buah cabai, dua sendok makan kecap manis, sedikit garam, dan dua sendok makan minyak goreng. Kamu juga memerlukan wajan dan sutil. Pertama, iris bawang merah, bawang putih, dan cabai menjadi potongan kecil. Kemudian, panaskan minyak di wajan dan tumis irisan itu sampai harum. Selanjutnya, masukkan telur dan aduk cepat sampai matang. Setelah itu, masukkan nasi, kecap manis, dan garam, lalu aduk rata selama sekitar tiga menit. Terakhir, cicipi nasi goreng dan sajikan selagi panas. Kamu dapat menambahkan ayam goreng, mentimun, atau kerupuk sebagai pelengkap. Selamat menikmati nasi goreng buatanmu sendiri!',
+  kata: [['dishes', 'hidangan'], ['leftover', 'sisa'], ['shallots', 'bawang merah'], ['garlic', 'bawang putih'], ['chilli', 'cabai'],
+    ['tablespoons', 'sendok makan'], ['slice', 'iris'], ['heat', 'panaskan'], ['stir', 'aduk'], ['serve', 'sajikan']],
+  ide: [
+    'Fried rice is a popular dish that is easy to make at home.',
+    'The ingredients and tools needed for fried rice.',
+    'The steps to cook fried rice in order.',
+    'Side dishes can be added to the fried rice.'],
+  bagian: { jenis: 'procedure text', bagian: [
+    ['goal', 'tujuan: hidangan yang akan dibuat', [0, 1, 2]],
+    ['materials', 'bahan dan alat yang diperlukan', [3, 4]],
+    ['steps', 'langkah-langkah memasak secara berurutan', [5, 6, 7, 8, 9]],
+    ['closing', 'saran pelengkap dan ucapan penutup', [10, 11]]] },
+  bs: [
+    ['Fried rice is a popular dish in Indonesia.', true, 'Paragraf 1.'],
+    ['You cannot use leftover rice.', false, 'Boleh memakai nasi sisa kemarin.'],
+    ['The recipe needs two eggs.', true, 'Paragraf 2.'],
+    ['You should add the rice before frying the shallots.', false, 'Bawang ditumis lebih dulu.'],
+    ['The rice is mixed for about three minutes.', true, 'Paragraf 3.'],
+    ['The fried rice should be served cold.', false, 'Selagi panas.']],
+  rujukan: [
+    ['It', 'It is easy to make at home', 'fried rice', ['Indonesia', 'the egg', 'the frying pan']],
+    ['them', 'fry them until they smell good', 'the sliced shallots, garlic, and chilli', ['the eggs', 'the plates of rice', 'the crackers']],
+    ['them', 'stir them quickly', 'the eggs', ['the shallots', 'the plates', 'the people']],
+    ['it', 'serve it while it is hot', 'the fried rice', ['the oil', 'the frying pan', 'the chilli']],
+    ['your', 'Enjoy your homemade fried rice', 'the reader\'s', ['the restaurant chef\'s', 'the writer\'s mother\'s', 'the seller\'s']]],
+  sinonim: [
+    ['popular', 'well-liked', ['unknown', 'expensive', 'strange']], ['easy', 'simple', ['difficult', 'costly', 'slow']],
+    ['small', 'little', ['huge', 'thick', 'long']], ['quickly', 'fast', ['slowly', 'rarely', 'gently']],
+    ['mix', 'combine', ['separate', 'burn', 'freeze']], ['well', 'thoroughly', ['poorly', 'rarely', 'partly']],
+    ['hot', 'very warm', ['cold', 'frozen', 'raw']], ['add', 'include', ['remove', 'hide', 'forget']]],
+  soal: [
+    { k: 'ide', t: 'What does the text explain?', p: ['How to make fried rice', 'Why rice is the main food in Asia and other places', 'How to grow chillies', 'Where to buy crackers'], j: 0,
+      b: 'Procedure text: cara membuat nasi goreng.' },
+    { k: 'ide', t: 'Paragraph 3 mainly tells us …', p: ['the steps to cook the dish', 'the ingredients needed', 'what to serve on the side with the fried rice and crackers', 'why fried rice is popular'], j: 0,
+      b: 'Langkah-langkah memasak.' },
+    { k: 'organisasi', t: 'How is the text organized?', p: ['Goal, materials, steps', 'Orientation, events, reorientation', 'General statement, explanation, and a short closing about nature', 'Thesis, arguments, reiteration'], j: 0,
+      b: 'Procedure text: tujuan → bahan → langkah.' },
+    { k: 'rinci', t: 'How many eggs do you need?', p: ['Two', 'Three', 'One', 'Four'], j: 0,
+      b: '"… two eggs …"' },
+    { k: 'rinci', t: 'What should you do first?', p: ['Slice the shallots, garlic, and chilli', 'Heat the oil', 'Put the rice, the sweet soy sauce, and the salt into the frying pan', 'Add the eggs'], j: 0,
+      b: '"First, slice the shallots, garlic, and chilli …"' },
+    { k: 'rinci', t: 'How long should you mix the rice?', p: ['About three minutes', 'About thirty minutes', 'One hour, until the rice becomes brown and crispy', 'Ten seconds'], j: 0,
+      b: '"… mix everything well for about three minutes."' },
+    { k: 'kata', t: 'The word "slice" in paragraph 3 is closest in meaning to …', p: ['cut', 'boil', 'mix together with water in a large bowl', 'wash'], j: 0,
+      b: 'slice = iris.' },
+    { k: 'rujukan', t: '"Then, heat the oil in the frying pan and fry them until they smell good." (paragraph 3) The word "them" refers to …', p: ['the shallots, garlic, and chilli', 'the eggs', 'the two plates of rice that were cooked yesterday', 'the crackers'], j: 0,
+      b: 'Yang diiris pada langkah pertama.' },
+    { k: 'inferensi', t: 'Why can leftover rice be used?', p: ['It is already cooked.', 'It is sweeter.', 'It has already been mixed with soy sauce and garlic.', 'It is cheaper than eggs.'], j: 0,
+      b: 'Resep memerlukan nasi yang sudah matang.' },
+    { k: 'inferensi', t: 'Why should the fried rice be served while it is hot?', p: ['It tastes better hot.', 'It becomes heavier.', 'The crackers will melt if the rice is cold.', 'It is easier to slice.'], j: 0,
+      b: 'Hidangan ini paling nikmat selagi panas.' },
+    { k: 'inferensi', t: 'Who is the text probably written for?', p: ['People who want to cook at home', 'Rice farmers in the fields', 'Doctors who work in large hospitals in the city', 'Bus drivers'], j: 0,
+      b: '"It is easy to make at home …"' },
+    { k: 'tujuan', t: 'Why does the writer mention leftover rice?', p: ['To show the dish is easy and practical', 'To complain about wasted food in restaurants and hotels', 'To explain how rice is grown', 'To describe a market'], j: 0,
+      b: 'Nasi sisa pun bisa dipakai.' },
+    { k: 'tujuan', t: 'Why does the writer use words like "First", "Then", and "Finally"?', p: ['To show the order of steps', 'To describe the taste of the rice and the eggs', 'To list ingredients', 'To give opinions'], j: 0,
+      b: 'Kata penghubung urutan.' },
+    { k: 'tujuan', t: 'What is the purpose of the text?', p: ['To tell readers how to do something', 'To tell a story about a famous cook who opened a restaurant', 'To describe Indonesia', 'To persuade readers to stop eating rice'], j: 0,
+      b: 'Procedure text memberi petunjuk.' },
+    { k: 'sikap', t: 'How does the writer feel about fried rice?', p: ['Positive', 'Negative', 'Worried', 'Bored'], j: 0,
+      b: '"… one of the most popular dishes …", "Enjoy …!"' },
+    { k: 'sikap', t: 'What tone does the last sentence have?', p: ['Friendly', 'Angry', 'Sad', 'Serious and formal'], j: 0,
+      b: '"Enjoy your homemade fried rice!"' },
+    { k: 'evaluasi', t: 'Which action goes against the instructions?', p: ['Adding the rice before the eggs', 'Slicing the shallots first', 'Serving the fried rice while it is still hot', 'Tasting it before serving'], j: 0,
+      b: 'Telur dimasukkan sebelum nasi.' },
+    { k: 'evaluasi', t: 'Which statement is an opinion rather than a fact?', p: ['Fried rice is easy to make.', 'You need two eggs.', 'The rice is mixed with sweet soy sauce and salt in the frying pan.', 'A spatula is needed.'], j: 0,
+      b: '"easy" adalah penilaian.' },
+    { k: 'evaluasi', t: 'Which title best fits the text?', p: ['Simple Fried Rice at Home', 'The History of Rice Farming in Java and Bali', 'How to Choose a Frying Pan', 'Cucumber Salad'], j: 0,
+      b: 'Judul yang mencakup isi teks.' },
+    { k: 'rinci', t: 'What can be served on the side?', p: ['Fried chicken', 'Cucumber', 'Crackers', 'Ice cream'], j: [0, 1, 2],
+      b: 'Paragraf 4.' },
+    { k: 'rinci', t: 'Tentukan benar atau salah berdasarkan teks.', bs: [['The recipe is for two people.', true], ['You need five eggs.', false], ['Sweet soy sauce is added with the rice.', true], ['You do not need a frying pan.', false]],
+      b: 'Dua butir telur; wajan diperlukan.' }
+  ]
+};
