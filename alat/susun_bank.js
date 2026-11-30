@@ -63,6 +63,7 @@ for (const f of berkas) {
     if (!s || !Array.isArray(pc) || pc.length !== nOpsi - 1) e(`sinonim "${k}": pengecoh harus ${nOpsi - 1}`);
   });
   const hit = {};
+  const pg0 = pgTunggal, kt0 = kunciTerpanjang;
   (d.soal || []).forEach((q, i) => {
     const n = `soal ${i + 1}`;
     if (!q.t || !q.b) e(`${n}: t/b kosong`);
@@ -81,6 +82,7 @@ for (const f of berkas) {
     const pj = q.p.map(x => x.length), maks = Math.max(...pj);
     if (pj[0] === maks && pj.filter(x => x === maks).length === 1) kunciTerpanjang++;
   });
+  if (pgTunggal > pg0 && (kunciTerpanjang - kt0) / (pgTunggal - pg0) > 0.25) e(`kunci terpanjang ${kunciTerpanjang - kt0}/${pgTunggal - pg0} soal (maks 25%)`);
   for (const [k, m] of Object.entries(MIN_KAT)) if ((hit[k] || 0) < m) e(`soal ${k} ${hit[k] || 0}, minimal ${m}`);
   if (!(d.soal || []).some(q => Array.isArray(q.j))) e('belum ada PG kompleks');
   if (!(d.soal || []).some(q => q.bs)) e('belum ada tabel benar/salah');
