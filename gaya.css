@@ -704,8 +704,9 @@ a.tombol.utama { color: var(--utama-teks); }
 /* ---------- Bilah atas, layar masuk, peringatan keluar halaman (10 Okt 2026, sama dengan halaman siswa Matematika Dasar) ----------
    Disalin dari Matematika_Dasar/assets/matdas.css dan index.html, dengan nama kelas berawalan agar tidak bertabrakan
    dengan komponen latihan membaca (Matdas memberi gaya ke semua <button>; di sini hanya ke kelas er-*). */
+:root { --mapel: #1C8396; } /* penanda English Reading: toska kebiruan */
 .atas { position: sticky; top: 0; z-index: var(--lapis-topbar); display: flex; align-items: center; gap: var(--j3); padding: 10px var(--j4);
-  color: var(--tinta-terang); background: linear-gradient(120deg, #17222F 0%, var(--gelap) 45%, #26374B 100%); border-bottom: 3px solid var(--emas);
+  color: var(--tinta-terang); background: linear-gradient(120deg, #17222F 0%, var(--gelap) 45%, #26374B 100%); border-bottom: 4px solid var(--mapel, var(--emas)); /* penanda mapel */
   box-shadow: 0 2px 14px rgba(20,30,42,.22); }
 .atas img { height: 40px; width: 40px; object-fit: contain; background: rgba(255,255,255,.08); border-radius: 50%; padding: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
 .atas .isi { flex: 1; min-width: 0; }
