@@ -1080,10 +1080,10 @@ function gambarKelompokAturan() {
   const anggota = (k) => SEMUA.filter((r) => r.kelas === k);
   const pilih = (attr, kel, daftar, nilai, kosong, label, lain) => `<select ${attr}="${esc(kel)}" aria-label="${label} ${esc(kel)}"><option value="">${kosong}</option>${lain || ""}${daftar.map((x) => `<option value="${esc(x.id)}" ${nilai && nilai.id === x.id ? "selected" : ""}>${esc(x.nama)}</option>`).join("")}</select>`;
   $("pr-kelompok").innerHTML = `<div class="gulir seksi-tabel"><table class="tabel kel-tabel"><thead>
-    <tr><th>Rombel</th><th class="angka">Anggota</th><th>Latihan di sesi kelompok</th><th>Latihan mandiri</th><th>Yang berlaku</th></tr></thead><tbody>${G.rombel.map((r) => {
+    <tr><th>Rombel</th><th class="angka">Anggota</th><th>Latihan di sesi kelas</th><th>Latihan mandiri</th><th>Yang berlaku</th></tr></thead><tbody>${G.rombel.map((r) => {
     const m = r.pasang_mandiri || {}, tid = r.profil && r.profil.id, pid = !tid && r.aturan && r.aturan.id;
     return `<tr><td><b>${esc(r.kelas)}</b></td><td class="angka">${SEMUA.length ? anggota(r.kelas).length : r.siswa}</td>
-      <td><select data-kel-pilih="${esc(r.kelas)}" aria-label="Latihan di sesi kelompok ${esc(r.kelas)}">
+      <td><select data-kel-pilih="${esc(r.kelas)}" aria-label="Latihan di sesi kelas ${esc(r.kelas)}">
         <optgroup label="Tahapan khusus (aturan di dalam tahapan)">${PROFIL.map((t) => `<option value="t:${esc(t.id)}" ${t.id === tid ? "selected" : ""}>${esc(t.nama)}</option>`).join("") || '<option disabled>Belum ada tahapan khusus</option>'}</optgroup>
         <optgroup label="Urutan umum (Tahapan Level)"><option value="" ${!tid && !pid ? "selected" : ""}>Pengaturan Umum</option>${ATPROFIL.map((x) => `<option value="p:${esc(x.id)}" ${x.id === pid ? "selected" : ""}>Profil: ${esc(x.nama)}</option>`).join("")}</optgroup></select></td>
       <td><select data-kel-man="${esc(r.kelas)}" aria-label="Latihan mandiri ${esc(r.kelas)}">
@@ -1093,7 +1093,7 @@ function gambarKelompokAturan() {
         <optgroup label="Tahapan khusus buatan guru">${PROFIL.map((t) => `<option value="${esc(t.id)}" ${m.tahapan && t.id === m.tahapan.id ? "selected" : ""}>${esc(t.nama)}</option>`).join("") || '<option disabled>Belum ada tahapan khusus</option>'}</optgroup></select></td>
       <td class="kecil redup kel-berlaku">${berlakuRombel(r)}</td></tr>`;
   }).join("")}</tbody></table></div>
-  <p class="catatan-seksi"><span>Satu pilihan untuk sesi: <b>tahapan khusus</b> (aturannya diatur di dalam tahapan: aturan dasar, aturan per tahap/level, dan sesudah tahapan) atau <b>urutan umum</b> dengan profil aturan. Latihan mandiri: bawaannya <b>lanjut dari sesi kegiatan</b>; guru bisa memilih <b>siswa bebas memilih materi</b> atau <b>tahapan khusus</b>. Dulu mandiri boleh diatur sendiri: mis. di kelas <b>Tanpa Dengar/Baca</b> dan Tahap 4, tetapi di rumah <b>Harus Dengar/Baca</b> dan disarankan mengulang Tahap 0. <b>Sama dengan sesi kelompok</b> memakai aturan sesi, termasuk aturan per bagian tahapan. <b>Saran tahapan</b> hanya saran: siswa boleh beralih ke semua materi. Jumlah soal dan tampil jawaban saat latihan mandiri dipilih siswa sendiri.</span></p>`;
+  <p class="catatan-seksi"><span>Satu pilihan untuk sesi: <b>tahapan khusus</b> (aturannya diatur di dalam tahapan: aturan dasar, aturan per tahap/level, dan sesudah tahapan) atau <b>urutan umum</b> dengan profil aturan. Latihan mandiri: bawaannya <b>lanjut dari sesi kegiatan</b>; guru bisa memilih <b>siswa bebas memilih materi</b> atau <b>tahapan khusus</b>. Dulu mandiri boleh diatur sendiri: mis. di kelas <b>Tanpa Dengar/Baca</b> dan Tahap 4, tetapi di rumah <b>Harus Dengar/Baca</b> dan disarankan mengulang Tahap 0. <b>Sama dengan sesi kelas</b> memakai aturan sesi, termasuk aturan per bagian tahapan. <b>Saran tahapan</b> hanya saran: siswa boleh beralih ke semua materi. Jumlah soal dan tampil jawaban saat latihan mandiri dipilih siswa sendiri.</span></p>`;
   $("pr-kelompok").querySelectorAll("[data-kel-pilih]").forEach((sel) => sel.onchange = async () => {
     const k = sel.dataset.kelPilih, v = sel.value, R = G.rombel.find((x) => x.kelas === k) || {}, A = anggota(k);
     const t = v.startsWith("t:") ? PROFIL.find((x) => x.id === v.slice(2)) : null, a = v.startsWith("p:") ? ATPROFIL.find((x) => x.id === v.slice(2)) : null;
@@ -1312,7 +1312,7 @@ function aturanBerlakuHtml(A) {
       ${sel("Profil siswa", siswaP ? siswaP.nama : "Tidak ada", siswaP ? "siswa" : "umum", siswaP ? "siswa" : "—")}
       ${sel(dasar && dasar.asal === "tahapan" ? "Aturan dasar tahapan" : "Profil rombel", dasarN || "Tidak ada", dasarJ, dasarN ? label[dasarJ] : "—")}
     </div>
-    ${mandiri && at.sesi ? `<p class="kecil redup" style="margin:0 0 var(--j2)">Latihan mandiri memakai aturan yang sama dengan sesi kelompok (dipilih ${at.sesi_asal === "siswa" ? "untuk siswa ini" : "untuk rombelnya"}).</p>` : ""}
+    ${mandiri && at.sesi ? `<p class="kecil redup" style="margin:0 0 var(--j2)">Latihan mandiri memakai aturan yang sama dengan sesi kelas (dipilih ${at.sesi_asal === "siswa" ? "untuk siswa ini" : "untuk rombelnya"}).</p>` : ""}
     <div class="ab-grup" style="grid-template-columns:repeat(2,minmax(0,1fr))">${ATUR_KHUSUS.map((gr) => `<div><div class="ab-judul">${gr.g}</div>${gr.f.map((x) => {
       const pakaiUmum = mandiri && x.sekolah;   // mis. Lama satu sesi profil tidak berlaku untuk latihan mandiri
       const j = pakaiUmum ? "umum" : jenis(asal[x.k]), v = !pakaiUmum && isi[x.k] != null ? isi[x.k] : ((A.umum || {})[x.k] != null ? A.umum[x.k] : BAWAAN[x.k]);
