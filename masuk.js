@@ -339,6 +339,21 @@
      Latihan mandiri & uji coba guru tidak. Dilepas begitu sesi selesai / halaman latihan ditutup. */
   let WL = null, WL_VID = null, WL_SEDANG = false;
   const perluLayar = () => !document.hidden && diawasi();
+
+  /* 10 Des 2026 (dibawa dari halaman ujian): tombol/gerakan KEMBALI Android selama sesi kelas tidak meninggalkan halaman
+     (dulu halaman ditinggalkan → terhitung keluar & bisa terkunci). Latihan mandiri & uji coba guru tidak diubah. */
+  let JAGA_KEMBALI = false;
+  function pesanKembali() {
+    let t = document.getElementById("pesan-kembali");
+    if (!t) { t = document.createElement("div"); t.id = "pesan-kembali"; t.setAttribute("role", "status");
+      t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#122033;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)";
+      document.body.appendChild(t); }
+    t.textContent = "Tombol Kembali tidak dipakai selama sesi kelas"; t.hidden = false;
+    clearTimeout(pesanKembali.t); pesanKembali.t = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+  function jagaKembali() { if (JAGA_KEMBALI || !diawasi()) return; try { history.pushState({ jaga: 1 }, ""); JAGA_KEMBALI = true; } catch (e) { /* abaikan */ } }
+  window.addEventListener("popstate", () => { JAGA_KEMBALI = false; if (diawasi()) { jagaKembali(); pesanKembali(); } });
+  setInterval(jagaKembali, 1000);
   function muatVideoLayar() {
     if (window.LAYAR_NYALA_MEDIA) return Promise.resolve();
     return new Promise((ok, no) => { const s = document.createElement("script"); s.src = "assets/layar-nyala.js?v=1"; s.onload = ok; s.onerror = () => { s.remove(); no(new Error("muat")); }; document.head.appendChild(s); });
