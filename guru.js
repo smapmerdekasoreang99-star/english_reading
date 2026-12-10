@@ -416,7 +416,8 @@ function gambarDaftar() {
   // Kotak ringkasan mengikuti saringan tingkat, pencarian, dan status (9 Nov 2026, seperti Matdas).
   const R = saringDaftar(), D = R, semua = !$("dl-kelompok").value;
   const disaring = !!($("dl-tingkat").value || $("dl-status").value || $("dl-cari").value.trim());
-  const n = (f) => D.filter(f).length, kunci = n((r) => (r.sesi || {}).terkunci), keluar7 = D.reduce((a, r) => a + (r.keluar7 || 0), 0), tamat = n((r) => lengkapi(r).selesai);
+  const dtkR = (s) => { s = +s || 0; return s < 60 ? s + " dtk" : Math.floor(s / 60) + " mnt" + (s % 60 ? " " + (s % 60) + " dtk" : ""); };
+const n = (f) => D.filter(f).length, kunci = n((r) => (r.sesi || {}).terkunci), keluar7 = D.reduce((a, r) => a + (r.keluar7 || 0), 0), tamat = n((r) => lengkapi(r).selesai);
   $("dl-ubin").innerHTML = ubinHtml([
     [D.length, disaring ? `siswa sesuai saringan <span class="dari">dari ${DAFTAR.length}</span>` : "siswa di daftar", "siswa"], [n((r) => (r.sesi || {}).online), "sedang berlatih sekarang", "aktif", "baik"],
     [n((r) => !pernahMasuk(r)), "belum pernah masuk", "diam", "emas"], [tamat, "tamat semua level", "level", tamat ? "baik" : "redup-ubin"],
@@ -430,7 +431,7 @@ function gambarDaftar() {
     (R.length ? R.map((r, i) => `<tr class="klik ${PILIH.has(r.nisn) ? "dipilih" : ""}" data-n="${esc(r.nisn)}"><td class="pilih ubah"><input type="checkbox" data-pilih="${esc(r.nisn)}" ${PILIH.has(r.nisn) ? "checked" : ""} aria-label="Pilih ${esc(r.nama)}"></td><td>${i + 1}</td><td><b>${esc(r.nama)}</b></td>
       <td class="nisn">${esc(r.nisn)}</td>${semua ? `<td>${esc(r.kelas)}</td>` : ""}
       <td>${statusDaftar(r)}</td><td class="posisi">${posisiKolom(r)}</td>
-      <td class="angka">${r.keluar7 || '<span class="redup">0</span>'}</td>
+      <td class="angka">${r.keluar7 || '<span class="redup">0</span>'}${r.keluar7_dtk ? `<div class="redup kecil" title="Total lama keluar halaman · keluar terlama (7 hari, 10 Des 2026)">total ${dtkR(r.keluar7_dtk)} · maks ${dtkR(r.keluar7_maks)}</div>` : ""}</td>
       <td>${(r.sesi || {}).terkunci ? `<button class="kecil" data-buka="${esc(r.nisn)}">Buka kunci</button>` : ""}</td></tr>`).join("")
       : `<tr><td colspan="10" class="kosong-data">${D.length ? "Tidak ada siswa yang cocok dengan pencarian." : "Tidak ada siswa."}</td></tr>`) + "</tbody>";
   $("t-daftar").querySelectorAll("tr[data-n]").forEach((tr) => tr.onclick = (e) => {
@@ -871,6 +872,7 @@ const ATUR_KHUSUS = [
   { g: "Pengawasan keluar halaman", d: "Hanya saat sesi di sekolah; latihan mandiri tidak diawasi.", kol: 1, f: [
     { k: "maks_keluar", l: "Batas keluar halaman", t: "angka", sat: "kali", min: 0, maks: 20, s: "Saat tercapai, latihan dikunci sampai dibuka guru. 0 = tanpa batas." },
     { k: "toleransi_keluar", l: "Abaikan keluar di bawah", t: "angka", sat: "detik", min: 0, maks: 120, s: "Keluar sesingkat ini hanya dicatat, tidak dihitung." },
+    { k: "lama_keluar", l: "Keluar lebih lama dari ini langsung dikunci", t: "angka", sat: "detik", min: 0, maks: 600, s: "10 Des 2026, seperti Asesmen Bersama. 0 = mati." },
     { k: "kode_buka", l: "Kode buka kunci", t: "kode", s: "Kode dari guru untuk membuka latihan yang terkunci (1–20 huruf/angka). PIN guru dan kode akses sesi juga selalu bisa." } ] },
   { g: "Sesi", d: "Lama sesi yang dibuka guru di sekolah.", kol: 1, f: [
     { k: "durasi_menit", l: "Lama satu sesi", t: "angka", sat: "menit", min: 5, maks: 300, sekolah: true,
@@ -878,10 +880,10 @@ const ATUR_KHUSUS = [
 ];
 const SEMUA_KHUSUS = ATUR_KHUSUS.flatMap((g) => g.f);
 const BAWAAN = { jumlahSoal: 10, harusDengar: true, harusBaca: true, syaratBaca: 75, tampilJawaban: true, bilaSalah: "akhir", batasSalah: 0, urut: true, terjemahan: true,
-  mandiri: true, durasi_menit: 180, maks_keluar: 0, toleransi_keluar: 10, kode_buka: "" };
+  mandiri: true, durasi_menit: 180, maks_keluar: 0, toleransi_keluar: 10, lama_keluar: 30, kode_buka: "" };
 const umumNilai = (k) => (G.umum && G.umum[k] != null ? G.umum[k] : BAWAAN[k]);
 const nilaiAturTeks = (x, v) => x.t === "kode" ? (v ? String(v) : "PIN guru") : x.t === "ya" ? (v ? x.on : x.off) : x.t === "pilih" ? ((x.opsi.find((o) => o[0] === v) || [])[1] || v)
-  : (x.k === "batasSalah" || x.k === "maks_keluar") ? (v ? `${v} ${x.sat}` : "tanpa batas") : x.sat === "%" ? `${v}%` : `${v} ${x.sat}`;
+  : x.k === "lama_keluar" ? (v ? `${v} ${x.sat}` : "mati") : (x.k === "batasSalah" || x.k === "maks_keluar") ? (v ? `${v} ${x.sat}` : "tanpa batas") : x.sat === "%" ? `${v}%` : `${v} ${x.sat}`;
 const aturanProfil = (p) => SEMUA_KHUSUS.filter((x) => p && p.aturan && p.aturan[x.k] != null);
 const ringkasAturan = (p) => aturanProfil(p).map((x) => `${x.l} ${nilaiAturTeks(x, p.aturan[x.k])}`).join(", ");
 
@@ -1754,6 +1756,7 @@ const SEKSI = [
   { ikon: "perisai", judul: "Pengawasan keluar halaman", ket: "Seperti Matematika Dasar dan Tryout: saat sesi kelas, setiap kali siswa meninggalkan halaman latihan, alarm berbunyi (dan HP bergetar), muncul peringatan, dan kejadiannya dicatat.", baris: [
     { k: "maks_keluar", jenis: "angka", satuan: "kali", maks: 20, l: "Batas keluar halaman", s: "Saat batas tercapai, latihan dikunci sampai dibuka guru. 0 = tanpa batas (tetap dicatat)." },
     { k: "toleransi_keluar", jenis: "angka", satuan: "detik", maks: 120, l: "Abaikan keluar yang lebih singkat dari", s: "Mis. notifikasi diketuk atau telepon ditolak: hanya dicatat, tidak dihitung." },
+    { k: "lama_keluar", jenis: "angka", satuan: "detik", maks: 600, l: "Keluar lebih lama dari ini langsung dikunci", s: "Walau batas keluar belum tercapai (mis. siswa keluar mencari jawaban). Bawaan 30 detik, 0 = mati. Setiap 3 kali keluar singkat juga dihitung 1 kali keluar." },
     { k: "kode_buka", jenis: "kode", l: "Kode buka kunci", s: "Diketik guru di perangkat siswa yang terkunci. Kosong = kode akses sesi atau PIN guru/admin." },
   ], catatan: "Hanya berlaku saat sesi kelas; latihan mandiri tidak diawasi. Kunci tetap berlaku walau siswa keluar lalu masuk lagi, sampai dibuka atau sesinya habis. Guru bisa membedakan batas ini per rombel lewat <b>Pengaturan &amp; Tahapan Khusus</b>, dan membuka kunci dari <b>Sesi Kegiatan</b>." },
   { ikon: "tangga", judul: "Aturan naik sub level", ket: "Kapan siswa tuntas satu sub level dan apa syarat sebelum mulai.", baris: [

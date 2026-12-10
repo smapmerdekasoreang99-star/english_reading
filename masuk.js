@@ -292,6 +292,22 @@
   }
   function hentiAlarm() { if (ALARM_NODE) { try { ALARM_NODE.stop(); } catch (e) { /* sudah berhenti */ } ALARM_NODE = null; } }
   const diawasi = () => !!(akun && !akun.coba && akun.mode === 'kelas' && akun.token);
+  /* 10 Des 2026 (keputusan user, dibawa dari Asesmen Bersama): selama sesi kelas yang diawasi teks bacaan & soal tidak bisa
+     dipilih, agar panel Google "Touch to Search"/terjemah tidak memberi jawaban tanpa keluar halaman. Latihan mandiri bebas. */
+  (() => {
+    const gaya = document.createElement('style');
+    gaya.textContent = 'body.tanpa-pilih{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+      'body.tanpa-pilih input,body.tanpa-pilih textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}';
+    document.head.appendChild(gaya);
+    const bolehPilih = n => { const e = n && (n.nodeType === 1 ? n : n.parentElement); return !!(e && e.closest && e.closest('input,textarea')); };
+    const aturPilih = () => document.body && document.body.classList.toggle('tanpa-pilih', diawasi());
+    setInterval(aturPilih, 1000);
+    document.addEventListener('selectstart', e => { aturPilih(); if (document.body.classList.contains('tanpa-pilih') && !bolehPilih(e.target)) e.preventDefault(); });
+    document.addEventListener('selectionchange', () => {
+      if (!document.body.classList.contains('tanpa-pilih')) return;
+      const sel = getSelection(); if (sel && sel.rangeCount && !sel.isCollapsed && !bolehPilih(sel.anchorNode)) sel.removeAllRanges();
+    });
+  })();
   function pergi() { if (diamPantau || pergiPada || !diawasi()) return; pergiPada = Date.now(); bunyiAlarm(); }
   async function kembali() {
     if (!pergiPada) return;
@@ -301,9 +317,10 @@
     try {
       const r = await rpc('er_lapor_keluar', { p_token: akun.token, p_detik: d });
       akun.keluar = r.keluar; akun.terkunci = r.terkunci;
+      // 10 Des 2026: keluar lama langsung dikunci walau belum mencapai batas (kunci didahulukan)
+      if (r.terkunci) { bunyiAlarm(); return tampilKunci(r, d); }
       if (!r.dihitung) return tampilSekejap(d, r);
       bunyiAlarm();
-      if (r.terkunci) return tampilKunci();
       tampilPeringatan(r, d);
     } catch (e) { if (/berakhir/i.test(e.message)) sesiHabisCek(); }
   }
@@ -329,25 +346,30 @@
   const tutupTirai = () => { const el = $('er-tirai'); if (el) el.hidden = true; };
   function tombolMengerti() { $('t-ok').onclick = () => { hentiAlarm(); tutupTirai(); }; $('t-ok').focus(); }
   function tampilSekejap(d, r) {
-    tirai(false, '⚠', PESAN_KELUAR, `Kamu keluar ${d} detik — kali ini <b>tidak dihitung</b>. Keluar ${r && r.toleransi ? `${r.toleransi} detik atau lebih` : 'lebih lama'} akan dicatat dan dihitung.`,
+    tirai(false, '⚠', PESAN_KELUAR, `Kamu keluar ${d} detik — kali ini <b>tidak dihitung</b>. Keluar ${r && r.toleransi ? `${r.toleransi} detik atau lebih` : 'lebih lama'} akan dicatat dan dihitung.` +
+      (r && r.jenis === 'singkat' ? '<br>Keluar singkat juga dicatat: <b>setiap 3 kali keluar singkat dihitung 1 kali keluar</b>.' : '') +
+      (r && r.lama_keluar > 0 ? `<br>Keluar lebih dari <b>${r.lama_keluar} detik</b> langsung mengunci latihan.` : ''),
       '<button id="t-ok">Saya mengerti, lanjutkan</button>');
     tombolMengerti();
   }
   function tampilPeringatan(r, d) {
     const sisa = r.batas > 0 ? Math.max(0, r.batas - r.sejak_buka) : 0;
     tirai(false, '⚠', PESAN_KELUAR,
+      (r.jenis === 'singkat3' ? '<b>3 kali keluar singkat dihitung 1 kali keluar.</b> ' : '') +
       `Tercatat <b>${r.keluar} kali</b>${d ? ` (terakhir ${d} detik)` : ''}` +
       (r.batas > 0 ? ` — batas <b>${r.batas}</b>${r.keluar !== r.sejak_buka ? ' sejak dibuka guru' : ''}. ` +
         (sisa <= 1 ? '<b>Sekali lagi keluar, latihan dikunci</b> dan kamu harus memanggil guru.' : 'Pada batas itu latihan akan dikunci.') : '.') +
+      (r.lama_keluar > 0 ? ` Keluar lebih dari <b>${r.lama_keluar} detik</b> langsung mengunci latihan.` : '') +
       ' Tetap di halaman ini sampai selesai.',
       '<button id="t-ok">Saya mengerti, lanjutkan</button>');
     tombolMengerti();
   }
-  function tampilKunci() {
+  function tampilKunci(r, d) {
     tirai(true, '🔒', 'Latihan dikunci',
-      `<b>${PESAN_KELUAR}</b><br>Kamu meninggalkan halaman latihan${akun && akun.keluar ? ` <b>${akun.keluar} kali</b>` : ''}. ` +
+      `<b>${PESAN_KELUAR}</b><br>` + (r && r.kunci_lama ? `Kamu keluar <b>${d} detik</b> — lebih dari ${r.lama_keluar} detik, jadi latihan langsung dikunci. `
+        : `Kamu meninggalkan halaman latihan${akun && akun.keluar ? ` <b>${akun.keluar} kali</b>` : ''}. `) +
       'Panggil guru untuk memasukkan <b>kode buka</b>. Waktu sesi tetap berjalan.',
-      '<input type="text" id="t-kode" autocomplete="off" placeholder="Kode buka dari guru" aria-label="Kode buka">' +
+      '<input type="password" id="t-kode" autocomplete="new-password" autocapitalize="characters" spellcheck="false" placeholder="Kode buka dari guru" aria-label="Kode buka">' +  // 10 Des 2026: disamarkan (***)
       '<button id="t-buka">Buka kunci</button>' +
       '<button class="tautan-tirai" id="t-periksa">Sudah dibuka guru dari halamannya? Periksa lagi</button>');
     const buka = async (fn, args) => {
