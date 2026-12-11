@@ -668,11 +668,13 @@ async function tampilKode(kel) {
   if (!k || !k.sesi) return;
   const dasar = new URL("./", location.href).href;
   $("kl-kel").textContent = "English Reading · " + k.kelas; $("kl-kode").textContent = k.sesi.kode; $("kl-sampai").textContent = `Berlaku sampai pukul ${jamTeks(k.sesi.sampai)}`;
-  $("kl-url").textContent = dasar.replace(/\/$/, "");
+  // 11 Des 2026 (permintaan user, sama dengan Matdas): alamat & QR tidak ditampilkan lagi — siswa masuk lewat Aplikasi Siswa (APK),
+  // QR/alamat membuka Chrome biasa sehingga lolos dari penguncian APK. Cukup kode akses besar.
+  $("kl-url").textContent = "";
   const qr = $("kl-qr"); qr.innerHTML = ""; qr.classList.add("hidden"); $("kode-layar").classList.remove("qr-saja"); $("kl-petunjuk").textContent = "";
   $("kode-layar").classList.remove("hidden"); $("kl-tutup").focus();
   if (document.documentElement.requestFullscreen && !document.fullscreenElement) $("kode-layar").requestFullscreen().catch(() => {});
-  try {
+  if (false) try {   // QR dimatikan 11 Des 2026 (lihat di atas); kode dibiarkan agar mudah dinyalakan lagi
     await muatQR();
     new QRCode(qr, { text: `${dasar}#kode=${encodeURIComponent(k.sesi.kode)}`, width: 1024, height: 1024, correctLevel: QRCode.CorrectLevel.L });
     $("kl-petunjuk").textContent = "Ketuk QR untuk memperbesar";
@@ -873,14 +875,15 @@ const ATUR_KHUSUS = [
     { k: "maks_keluar", l: "Batas keluar halaman", t: "angka", sat: "kali", min: 0, maks: 20, s: "Saat tercapai, latihan dikunci sampai dibuka guru. 0 = tanpa batas." },
     { k: "toleransi_keluar", l: "Abaikan keluar di bawah", t: "angka", sat: "detik", min: 0, maks: 120, s: "Keluar sesingkat ini hanya dicatat, tidak dihitung." },
     { k: "lama_keluar", l: "Keluar lebih lama dari ini langsung dikunci", t: "angka", sat: "detik", min: 0, maks: 600, s: "10 Des 2026, seperti Asesmen Bersama. 0 = mati." },
-    { k: "kode_buka", l: "Kode buka kunci", t: "kode", s: "Kode dari guru untuk membuka latihan yang terkunci (1–20 huruf/angka). PIN guru dan kode akses sesi juga selalu bisa." } ] },
+    { k: "kode_buka", l: "Kode buka kunci", t: "kode", s: "Kode dari guru untuk membuka latihan yang terkunci (1–20 huruf/angka). PIN guru dan kode akses sesi juga selalu bisa." },
+    { k: "wajib_apk", l: "Wajib Aplikasi Siswa", t: "ya", on: "Wajib", off: "Boleh peramban biasa", s: "Saat sesi di sekolah, siswa hanya bisa masuk dari Aplikasi Siswa (HP Android, versi 0.7 ke atas)." } ] },
   { g: "Sesi", d: "Lama sesi yang dibuka guru di sekolah.", kol: 1, f: [
     { k: "durasi_menit", l: "Lama satu sesi", t: "angka", sat: "menit", min: 5, maks: 300, sekolah: true,
       s: "Lama bawaan saat guru membuka sesi di sekolah (5–300 menit). Latihan mandiri tidak terpengaruh: lamanya mengikuti Pengaturan Umum." } ] },
 ];
 const SEMUA_KHUSUS = ATUR_KHUSUS.flatMap((g) => g.f);
 const BAWAAN = { jumlahSoal: 10, harusDengar: true, harusBaca: true, syaratBaca: 75, tampilJawaban: true, bilaSalah: "akhir", batasSalah: 0, urut: true, terjemahan: true,
-  mandiri: true, durasi_menit: 180, maks_keluar: 0, toleransi_keluar: 10, lama_keluar: 30, kode_buka: "" };
+  mandiri: true, durasi_menit: 180, maks_keluar: 0, toleransi_keluar: 10, lama_keluar: 30, kode_buka: "", wajib_apk: false };
 const umumNilai = (k) => (G.umum && G.umum[k] != null ? G.umum[k] : BAWAAN[k]);
 const nilaiAturTeks = (x, v) => x.t === "kode" ? (v ? String(v) : "PIN guru") : x.t === "ya" ? (v ? x.on : x.off) : x.t === "pilih" ? ((x.opsi.find((o) => o[0] === v) || [])[1] || v)
   : x.k === "lama_keluar" ? (v ? `${v} ${x.sat}` : "mati") : (x.k === "batasSalah" || x.k === "maks_keluar") ? (v ? `${v} ${x.sat}` : "tanpa batas") : x.sat === "%" ? `${v}%` : `${v} ${x.sat}`;
@@ -1758,6 +1761,7 @@ const SEKSI = [
     { k: "toleransi_keluar", jenis: "angka", satuan: "detik", maks: 120, l: "Abaikan keluar yang lebih singkat dari", s: "Mis. notifikasi diketuk atau telepon ditolak: hanya dicatat, tidak dihitung." },
     { k: "lama_keluar", jenis: "angka", satuan: "detik", maks: 600, l: "Keluar lebih lama dari ini langsung dikunci", s: "Walau batas keluar belum tercapai (mis. siswa keluar mencari jawaban). Bawaan 30 detik, 0 = mati. Setiap 3 kali keluar singkat juga dihitung 1 kali keluar." },
     { k: "kode_buka", jenis: "kode", l: "Kode buka kunci", s: "Diketik guru di perangkat siswa yang terkunci. Kosong = kode akses sesi atau PIN guru/admin." },
+    { k: "wajib_apk", jenis: "ya", l: "Wajib Aplikasi Siswa saat sesi kelas", s: "Bila wajib, siswa hanya bisa masuk sesi kelas dari Aplikasi Siswa (HP Android, versi 0.7 ke atas): layar disematkan dan tangkapan layar diblokir. Dari Chrome/peramban biasa ditolak dengan tautan unduh. Latihan mandiri tetap bebas. Nyalakan setelah sebagian besar siswa memasang aplikasinya; bisa juga khusus per rombel lewat Pengaturan &amp; Tahapan Khusus.", on: "Wajib", off: "Boleh peramban biasa" },
   ], catatan: "Hanya berlaku saat sesi kelas; latihan mandiri tidak diawasi. Kunci tetap berlaku walau siswa keluar lalu masuk lagi, sampai dibuka atau sesinya habis. Guru bisa membedakan batas ini per rombel lewat <b>Pengaturan &amp; Tahapan Khusus</b>, dan membuka kunci dari <b>Sesi Kegiatan</b>." },
   { ikon: "tangga", judul: "Aturan naik sub level", ket: "Kapan siswa tuntas satu sub level dan apa syarat sebelum mulai.", baris: [
     { k: "jumlahSoal", jenis: "angka", satuan: "soal", min: 5, maks: 50, l: "Jumlah soal per sub level", s: "Bawaan 10. Sub level lulus bila nilainya paling sedikit 80%." },

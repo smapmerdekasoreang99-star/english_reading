@@ -308,7 +308,25 @@
       const sel = getSelection(); if (sel && sel.rangeCount && !sel.isCollapsed && !bolehPilih(sel.anchorNode)) sel.removeAllRanges();
     });
   })();
-  function pergi() { if (diamPantau || pergiPada || !diawasi()) return; pergiPada = Date.now(); bunyiAlarm(); }
+  /* APLIKASI SISWA (APK Android) — 11 Des 2026, permintaan user (sama dengan Matdas). Hanya bila halaman dibuka di APK
+     (window.MerdekaApp); di peramban biasa tidak ada yang berubah. Selama sesi kelas yang diawasi: APK menyematkan layar,
+     memblokir tangkapan layar & menjaga layar menyala; dilepas saat sesi selesai/keluar. Latihan mandiri & uji coba guru
+     tidak dikunci. Melepas sematan tidak dikunci khusus: bila siswa lalu pergi, aturan keluar yang ada mencatatnya. */
+  const APK = window.MerdekaApp || null;
+  let APK_AKTIF = null, APK_TENANG = 0;   // sinkron awal: null → pemanggilan pertama selalu dikirim, sehingga sematan sisa halaman sebelumnya (mis. dimuat ulang saat sesi berakhir) ikut dilepas;
+  // sampai APK_TENANG: blur karena dialog "Sematkan aplikasi?" tidak dihitung keluar
+  function aturAPK() {
+    if (!APK) return;
+    const p = diawasi();
+    if (p === APK_AKTIF) return;
+    APK_AKTIF = p;
+    try { if (p) { APK_TENANG = Date.now() + 6000; APK.mulaiUjian(); } else APK.selesaiUjian(); } catch (e) { /* abaikan */ }
+  }
+  if (APK) {
+    setInterval(aturAPK, 1000); setTimeout(aturAPK, 0);
+    window.addEventListener('merdeka-app', e => { const j = e.detail && e.detail.jenis; if (APK_AKTIF && (j === 'sematan_lepas' || j === 'minta_sematan')) APK_TENANG = Date.now() + 6000; });
+  }
+  function pergi() { if (diamPantau || pergiPada || !diawasi()) return; if (!document.hidden && Date.now() < APK_TENANG) return; pergiPada = Date.now(); bunyiAlarm(); }
   async function kembali() {
     if (!pergiPada) return;
     const d = Math.round((Date.now() - pergiPada) / 1000);
@@ -565,13 +583,15 @@
       if (!nisn) { salah(galat, 'Isi NISN dulu.'); $('er-nisn').focus(); return; }
       tombol.disabled = true;
       try {
-        const p = await rpc('er_masuk', { p_nisn: nisn, p_kode_akses: kode || null });
+        const apk = await tandaAPK(nisn);   // dikirim hanya bila ada (server lama tidak mengenal p_apk)
+        const p = await rpc('er_masuk', { p_nisn: nisn, p_kode_akses: kode || null, ...(apk ? { p_apk: apk } : {}) });
         layar.innerHTML = '';
         siapkan(p, true);
       } catch (er) {
         // NISN ikut ditampilkan supaya salah ketik langsung terlihat.
         salah(galat, /tidak terdaftar/i.test(er.message) ? `${er.message} NISN yang terbaca: ${nisn}.` : er.message);
         if (/kode akses/i.test(er.message)) bukaKode();
+        if (/Aplikasi Siswa/.test(er.message)) wajibAPK(galat);
       } finally { tombol.disabled = false; }
     };
     // Masuk guru (seperti Matdas): tautan di bawah formulir menukar formulir NISN dengan formulir PIN
@@ -588,6 +608,30 @@
       catch (er) { salah(g, er.message); $('er-tombol-guru').disabled = false; }
     };
     if (!kodeUrl) $('er-nisn').focus(); else $('er-nisn').focus();
+  }
+
+  /* WAJIB APLIKASI SISWA (11 Des 2026, keputusan user). Di dalam Aplikasi Siswa (APK >= 0.7) halaman meminta waktu server lalu
+     tanda tangan APK atas "NISN|waktu"; server (er_masuk) memeriksanya bila sesi kelas diatur "Wajib Aplikasi Siswa".
+     Di peramban biasa / APK lama: null (sesi yang tidak wajib tetap bisa dimasuki seperti dulu). */
+  async function tandaAPK(nisn) {
+    const A = window.MerdekaApp;
+    if (!A || typeof A.tandaTangan !== "function") return null;
+    try { const t = await rpc("apk_waktu", {}); return A.tandaTangan(nisn, String(t)) || null; } catch (e) { return null; }
+  }
+  // Ditolak karena wajib aplikasi: beri jalan keluar — perbarui APK lama, atau unduh APK bila dibuka dari peramban biasa.
+  async function wajibAPK(m) {
+    const A = window.MerdekaApp, lama = !!A && typeof A.tandaTangan !== "function";
+    m.textContent = lama ? "Sesi ini wajib memakai Aplikasi Siswa versi terbaru. Aplikasi di HP-mu masih versi lama: perbarui dulu, lalu masuk lagi."
+      : A ? "Sesi ini wajib memakai Aplikasi Siswa, tetapi pemeriksaan aplikasi gagal. Periksa jam & internet HP, lalu coba lagi."
+      : "Sesi ini wajib memakai Aplikasi Siswa. Buka aplikasi Merdeka Siswa di HP-mu, lalu masuk dari sana.";
+    let unduh = "";
+    try { unduh = (await (await fetch("/aplikasi-siswa/versi.json?t=" + Date.now(), { cache: "no-store" })).json()).unduh || ""; } catch (e) { /* tanpa tautan */ }
+    if (!unduh || (A && !lama)) return;
+    const b = document.createElement("a");
+    b.href = unduh; b.target = "_blank"; b.rel = "noopener"; b.style.cssText = "display:inline-block;margin-top:8px;font-weight:700;color:inherit;text-decoration:underline";
+    b.textContent = lama ? "Perbarui Aplikasi Siswa" : "Belum punya? Unduh Aplikasi Siswa";
+    if (lama && typeof A.bukaUnduhan === "function") b.onclick = (ev) => { ev.preventDefault(); A.bukaUnduhan(unduh); };
+    m.append(document.createElement("br"), b);
   }
 
   // ---------- Uji coba guru ----------
