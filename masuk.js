@@ -488,6 +488,8 @@
     $('lw-kode').addEventListener('keydown', e => { if (e.key === 'Enter') { e.stopPropagation(); $('lw-ok').click(); } });
   };
   function sesiHabis(pesan) {
+    // akun null = panggilan kedua untuk akhir yang sama: penanda dari panggilan pertama jangan dihapus
+    try { if (!akun) { /* biarkan */ } else if (akun.mode === 'kelas' && !akun.coba && akun.token) sessionStorage.setItem('er_tamat', akun.token); else sessionStorage.removeItem('er_tamat'); } catch (e) { /* abaikan */ }
     hapus('er_token');
     akun = null; clearInterval(jamT); hentiAlarm(); tutupTirai();
     location.replace(location.pathname + '#habis=' + encodeURIComponent(pesan || 'Sesimu sudah berakhir. Masuk lagi untuk melanjutkan; kemajuanmu tetap tersimpan.'));
@@ -657,6 +659,23 @@
   const diSEB = () => !!window.SafeExamBrowser || /\bSEB\//.test(navigator.userAgent);
   // Untuk aturan keluar: hanya bila SEB memberi Config Key (nama browser saja mudah dipalsukan).
   const SEBterkunci = () => { try { return /^[0-9a-f]{64}$/i.test(window.SafeExamBrowser.security.configKey || ""); } catch (e) { return false; } };
+  /* Tombol "Selesai, tutup aplikasi" di Safe Exam Browser (14 Des 2026, permintaan user): hanya dipasang di layar selesai
+     (jawaban tersimpan di server / sesi kelas berakhir). Membuka quitURL berkas .seb → SEB menutup tanpa sandi pengawas.
+     Keluar di tengah ujian tetap perlu sandi. Dua ketukan; di peramban biasa & APK tidak tampil. */
+  function tombolTutupSEB(wadah) {
+    if (!wadah || !diSEB() || wadah.querySelector(".tutup-seb")) return;
+    const w = document.createElement("div"), b = document.createElement("button"), k = document.createElement("div");
+    w.className = "tutup-seb"; w.style.cssText = "margin-top:14px;width:100%;text-align:center"; k.style.cssText = "font-size:13px;margin-top:6px;opacity:.8";
+    b.type = "button"; b.textContent = "Selesai, tutup aplikasi"; k.textContent = "Menutup Safe Exam Browser. Tidak perlu sandi pengawas.";
+    let yakin = 0;
+    b.onclick = () => {
+      if (Date.now() - yakin > 5000) { yakin = Date.now(); b.textContent = "Yakin? Tekan sekali lagi untuk menutup"; setTimeout(() => { if (Date.now() - yakin >= 5000) b.textContent = "Selesai, tutup aplikasi"; }, 5050); return; }
+      b.disabled = true; b.textContent = "Menutup…";
+      setTimeout(() => { b.disabled = false; yakin = 0; b.textContent = "Selesai, tutup aplikasi"; k.textContent = "Belum tertutup? Panggil pengawas untuk mengetik sandi keluar."; }, 4000);
+      location.href = "/aplikasi-siswa/seb/selesai.html";
+    };
+    w.append(b, k); wadah.append(w);
+  }
   // Dibuka dari browser biasa: yang sudah punya aplikasi diarahkan membukanya, yang belum diberi tautan unduh (14 Des 2026)
   function petunjukAPK(m, apa) {
     m.textContent = apa + " ini wajib memakai Aplikasi Siswa, tidak bisa lewat Chrome atau browser lain.";
@@ -718,7 +737,13 @@
     }
     const habis = location.hash.match(/^#habis=(.*)$/);
     const token = baca('er_token', null);
-    if (!token) { tampilMasuk(habis ? decodeURIComponent(habis[1]) : ''); return; }
+    if (!token) {
+      tampilMasuk(habis ? decodeURIComponent(habis[1]) : '');
+      // SEB: sesi kelas benar-benar berakhir (bukan pindah perangkat) → boleh menutup tanpa sandi
+      let tamat = null; try { tamat = sessionStorage.getItem('er_tamat'); } catch (e) { /* abaikan */ }
+      if (habis && tamat && diSEB()) rpc('er_sisa_waktu', { p_token: tamat }).then(r => { if (r && !r.ok && r.sisa_detik === 0 && r.alasan !== 'perangkat_lain' && $('f-siswa')) tombolTutupSEB($('f-siswa')); }).catch(() => { /* pengawas memakai sandi */ });
+      return;
+    }
     layar.innerHTML = '<p class="er-memuat">Memuat…</p>';
     try { siapkan(await rpc('er_lanjut', { p_token: token }), false); }
     catch (e) {
