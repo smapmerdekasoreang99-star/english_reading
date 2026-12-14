@@ -723,6 +723,28 @@
     muatAplikasi();
   }
 
+  /* Menutup Safe Exam Browser atas izin guru dan tombol "Tutup aplikasi" di layar masuk (14 Des 2026, permintaan user).
+     Rincian di beranda/aplikasi-siswa/seb/tutup.js; hanya dimuat di Safe Exam Browser. */
+  if (diSEB()) {
+    const sk = document.createElement('script'); sk.src = '/aplikasi-siswa/seb/tutup.js?v=1';
+    const kelas = () => !!(akun && !akun.coba && akun.mode === 'kelas' && akun.token);
+    const tersisa = () => antre.length > 0 || Object.keys(selisih(dataLokal())).length > 0;
+    sk.onload = () => window.SebTutup.pasang({
+      app: 'er', rpc, token: () => (akun && !akun.coba && akun.token) || '', kerja: kelas, perluKumpul: kelas,
+      masuk: () => (!akun && $('f-siswa') && !$('f-siswa').hidden ? $('f-siswa') : null),
+      async kumpul() {
+        clearTimeout(jadwal);
+        for (let i = 0; i < 20 && akun && (sedang || tersisa()); i++) { if (!sedang) await kirim(); if (tersisa()) await new Promise(r => setTimeout(r, 500)); }
+        if (!akun) return;                                   // sesi berakhir saat mengirim
+        if (tersisa()) throw new Error('Periksa internet laptop ini.');
+        try { await kirimRekam(); } catch (e) { /* laporan rekaman: pelengkap */ }
+        await rpc('er_keluar', { p_token: akun.token });
+        clearInterval(jamT); hentiAlarm(); tutupTirai(); hapus('er_token'); akun = null;
+      },
+    });
+    document.head.append(sk);
+  }
+
   // ---------- Mulai ----------
   (async function () {
     // NISN tidak diingat (seperti Matdas): satu perangkat bisa dipakai bergantian.

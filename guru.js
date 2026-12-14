@@ -432,7 +432,7 @@ const n = (f) => D.filter(f).length, kunci = n((r) => (r.sesi || {}).terkunci), 
       <td class="nisn">${esc(r.nisn)}</td>${semua ? `<td>${esc(r.kelas)}</td>` : ""}
       <td>${statusDaftar(r)}</td><td class="posisi">${posisiKolom(r)}</td>
       <td class="angka">${r.keluar7 || '<span class="redup">0</span>'}${r.keluar7_dtk ? `<div class="redup kecil" title="Total lama keluar halaman · keluar terlama (7 hari, 10 Des 2026)">total ${dtkR(r.keluar7_dtk)} · maks ${dtkR(r.keluar7_maks)}</div>` : ""}</td>
-      <td>${(r.sesi || {}).terkunci ? `<button class="kecil" data-buka="${esc(r.nisn)}">Buka kunci</button>` : ""}</td></tr>`).join("")
+      <td>${(r.sesi || {}).terkunci ? `<button class="kecil" data-buka="${esc(r.nisn)}">Buka kunci</button>` : ""}<span data-seb="${esc(r.nisn)}" data-seb-nama="${esc(r.nama)}"></span></td></tr>`).join("")
       : `<tr><td colspan="10" class="kosong-data">${D.length ? "Tidak ada siswa yang cocok dengan pencarian." : "Tidak ada siswa."}</td></tr>`) + "</tbody>";
   $("t-daftar").querySelectorAll("tr[data-n]").forEach((tr) => tr.onclick = (e) => {
     if (e.target.closest("td.pilih")) { if (!e.target.matches("input")) { const c = tr.querySelector("[data-pilih]"); c.checked = !c.checked; c.onchange(); } return; }
