@@ -666,7 +666,7 @@
     if (!wadah || !diSEB() || wadah.querySelector(".tutup-seb")) return;
     const w = document.createElement("div"), b = document.createElement("button"), k = document.createElement("div");
     w.className = "tutup-seb"; w.style.cssText = "margin-top:14px;width:100%;text-align:center"; k.style.cssText = "font-size:13px;margin-top:6px;opacity:.8";
-    b.type = "button"; b.textContent = "Selesai, tutup aplikasi"; k.textContent = "Menutup Safe Exam Browser. Tidak perlu sandi pengawas.";
+    b.type = "button"; b.style.cssText = "width:100%;padding:13px 16px;border:2px solid #1f2d3d;border-radius:12px;background:#fff;color:#1f2d3d;font:inherit;font-weight:700;cursor:pointer"; b.textContent = "Selesai, tutup aplikasi"; k.textContent = "Menutup Safe Exam Browser. Tidak perlu sandi pengawas.";
     let yakin = 0;
     b.onclick = () => {
       if (Date.now() - yakin > 5000) { yakin = Date.now(); b.textContent = "Yakin? Tekan sekali lagi untuk menutup"; setTimeout(() => { if (Date.now() - yakin >= 5000) b.textContent = "Selesai, tutup aplikasi"; }, 5050); return; }
